@@ -1,100 +1,420 @@
-# Frontend Mentor - Browser extensions manager UI
+# Extensions Manager UI
 
-![Design preview for the Browser extensions manager UI coding challenge](./preview.jpg)
+A responsive and interactive browser extensions management dashboard built with HTML5, CSS3, and vanilla JavaScript. This project provides a clean interface for viewing, managing, filtering, and organizing browser extensions, with support for active and inactive states and customizable color themes.
 
-## Welcome! 👋
+The project was developed as a solution to the **Browser Extensions Manager UI** challenge by [Frontend Mentor](https://www.frontendmentor.io/), with a focus on responsive design, interactive functionality, and translating static design references into a functional web application.
 
-Thanks for checking out this front-end coding challenge.
+## Live Demo
 
-[Frontend Mentor](https://www.frontendmentor.io) challenges help you improve your coding skills by building realistic projects.
+🌐 **[Explore the Live Application](https://extensions-manager-ui.netlify.app/)**
 
-**To do this challenge, you need a basic understanding of HTML, CSS and JavaScript.**
+## Project Preview
 
-## The challenge
+![Extensions Manager UI Preview](preview.jpg)
 
-Your challenge is to build out this browser extension manager UI and get it looking as close to the design as possible.
+## Table of Contents
 
-You can use any tools you like to help you complete the challenge. So if you've got something you'd like to practice, feel free to give it a go.
+- [Overview](#overview)
+- [Features](#features)
+- [Application Functionality](#application-functionality)
+- [Technology Stack](#technology-stack)
+- [Project Structure](#project-structure)
+- [Getting Started](#getting-started)
+- [Usage Guide](#usage-guide)
+- [Implementation Details](#implementation-details)
+- [Responsive Design](#responsive-design)
+- [Accessibility and Usability](#accessibility-and-usability)
+- [Learning Outcomes](#learning-outcomes)
+- [Future Improvements](#future-improvements)
+- [Design Challenge](#design-challenge)
+- [Author](#author)
+- [License](#license)
 
-We provide the data for the extensions in a local `data.json` file. So you can use that to add the data dynamically if you choose.
+## Overview
 
-Your users should be able to: 
+The Extensions Manager UI is a frontend project that recreates a browser extensions management interface. It allows users to interact with a collection of extensions through a straightforward dashboard without navigating through multiple pages.
 
-- Toggle extensions between active and inactive states
-- Filter active and inactive extensions
-- Remove extensions from the list
-- Select their color theme
-- View the optimal layout for the interface depending on their device's screen size
-- See hover and focus states for all interactive elements on the page
+The interface presents extension information in individual cards, making it easy to scan the available extensions and identify which ones are currently enabled or disabled.
 
-Want some support on the challenge? [Join our community](https://www.frontendmentor.io/community) and ask questions in the **#help** channel.
+Beyond the visual interface, the application incorporates client-side functionality for changing extension states, filtering the displayed collection, removing entries, and switching the color theme.
 
-## Where to find everything
+The project demonstrates how core web technologies can be combined to create an interactive user interface without relying on a frontend framework or external UI library.
 
-Your task is to build out the project to the designs inside the `/design` folder. You will find both a mobile and a desktop version of the design. 
+### Project Goals
 
-The designs are in JPG static format. Using JPGs will mean that you'll need to use your best judgment for styles such as `font-size`, `padding` and `margin`. 
+- Recreate the supplied desktop and mobile design references as closely as practical.
+- Build a responsive layout that adapts to different screen sizes.
+- Implement functional controls using vanilla JavaScript.
+- Organize extension information separately from the HTML markup using JSON data.
+- Provide clear visual feedback for interactive elements.
+- Maintain a simple project structure that is easy to understand, maintain, and extend.
 
-If you would like the Figma design file to gain experience using professional tools and build more accurate projects faster, you can [subscribe as a PRO member](https://www.frontendmentor.io/pro).
+## Features
 
-All the required assets for this project are in the `/assets` folder. The images are already exported for the correct screen size and optimized.
+### 1. Extension Listing
 
-We also include variable and static font files for the required fonts for this project. You can choose to either link to Google Fonts or use the local font files to host the fonts yourself. Note that we've removed the static font files for the font weights that aren't needed for this project.
+Extensions are presented in a card-based layout that organizes their information into a consistent visual structure.
 
-There is also a `style-guide.md` file containing the information you'll need, such as color palette and fonts.
+Each extension entry can display its associated icon, name, description, and current active or inactive state. This allows users to browse the collection and understand the purpose and status of each extension at a glance.
 
-## Building your project
+### 2. Active and Inactive States
 
-Feel free to use any workflow that you feel comfortable with. Below is a suggested process, but do not feel like you need to follow these steps:
+Each extension has an enabled or disabled state that users can change through an interactive toggle control.
 
-1. Initialize your project as a public repository on [GitHub](https://github.com/). Creating a repo will make it easier to share your code with the community if you need help. If you're not sure how to do this, [have a read-through of this Try Git resource](https://try.github.io/).
-2. Configure your repository to publish your code to a web address. This will also be useful if you need some help during a challenge as you can share the URL for your project with your repo URL. There are a number of ways to do this, and we provide some recommendations below.
-3. Look through the designs to start planning out how you'll tackle the project. This step is crucial to help you think ahead for CSS classes to create reusable styles.
-4. Before adding any styles, structure your content with HTML. Writing your HTML first can help focus your attention on creating well-structured content.
-5. Write out the base styles for your project, including general content styles, such as `font-family` and `font-size`.
-6. Start adding styles to the top of the page and work down. Only move on to the next section once you're happy you've completed the area you're working on.
+- **Active:** Indicates that the extension is enabled within the application's interface.
+- **Inactive:** Indicates that the extension is disabled within the application's interface.
 
-## Deploying your project
+The interface updates to reflect state changes so users can distinguish between enabled and disabled entries.
 
-As mentioned above, there are many ways to host your project for free. Our recommend hosts are:
+**Note:** This is a frontend demonstration. Changing a state in this project does not enable or disable an actual browser extension.
 
-- [GitHub Pages](https://pages.github.com/)
-- [Vercel](https://vercel.com/)
-- [Netlify](https://www.netlify.com/)
+### 3. Extension Filtering
 
-You can host your site using one of these solutions or any of our other trusted providers. [Read more about our recommended and trusted hosts](https://medium.com/frontend-mentor/frontend-mentor-trusted-hosting-providers-bf000dfebe).
+The application provides filtering controls to help users navigate the extension collection.
 
-## Create a custom `README.md`
+Available filter categories include:
 
-We strongly recommend overwriting this `README.md` with a custom one. We've provided a template inside the [`README-template.md`](./README-template.md) file in this starter code.
+- **All:** Displays all extensions currently present in the interface.
+- **Active:** Displays extensions marked as active.
+- **Inactive:** Displays extensions marked as inactive.
 
-The template provides a guide for what to add. A custom `README` will help you explain your project and reflect on your learnings. Please feel free to edit our template as much as you like.
+Filtering is based on each extension's current state. This allows the displayed list to change dynamically as users interact with the toggle controls.
 
-Once you've added your information to the template, delete this file and rename the `README-template.md` file to `README.md`. That will make it show up as your repository's README file.
+### 4. Extension Removal
 
-## Submitting your solution
+Users can remove individual extensions from the displayed collection through the available removal control.
 
-Submit your solution on the platform for the rest of the community to see. Follow our ["Complete guide to submitting solutions"](https://medium.com/frontend-mentor/a-complete-guide-to-submitting-solutions-on-frontend-mentor-ac6384162248) for tips on how to do this.
+This functionality demonstrates client-side list management and the ability to update the interface in response to user actions.
 
-Remember, if you're looking for feedback on your solution, be sure to ask questions when submitting it. The more specific and detailed you are with your questions, the higher the chance you'll get valuable feedback from the community.
+Removed entries are excluded from the current in-memory collection. Unless persistent storage has been implemented, a page reload may restore the original entries from the local JSON data.
 
-## Sharing your solution
+### 5. Theme Switching
 
-There are multiple places you can share your solution:
+The interface supports switching between available color themes to provide a different visual appearance.
 
-1. Share your solution page in the **#finished-projects** channel of our [community](https://www.frontendmentor.io/community). 
-2. Tweet [@frontendmentor](https://twitter.com/frontendmentor) and mention **@frontendmentor**, including the repo and live URLs in the tweet. We'd love to take a look at what you've built and help share it around.
-3. Share your solution on other social channels like LinkedIn.
-4. Blog about your experience building your project. Writing about your workflow, technical choices, and talking through your code is a brilliant way to reinforce what you've learned. Great platforms to write on are [dev.to](https://dev.to/), [Hashnode](https://hashnode.com/), and [CodeNewbie](https://community.codenewbie.org/).
+Theme selection updates the interface styling, demonstrating how CSS and JavaScript can work together to support theme customization.
 
-We provide templates to help you share your solution once you've submitted it on the platform. Please do edit them and include specific questions when you're looking for feedback. 
+The design follows the color palette and typography guidance provided with the original challenge.
 
-The more specific you are with your questions the more likely it is that another member of the community will give you feedback.
+### 6. Responsive Layout
 
-## Got feedback for us?
+The dashboard adapts to different viewport sizes, including desktop and mobile screens.
 
-We love receiving feedback! We're always looking to improve our challenges and our platform. So if you have anything you'd like to mention, please email hi[at]frontendmentor[dot]io.
+The layout adjusts the arrangement and spacing of extension cards to maintain readability and usability across devices.
 
-This challenge is completely free. Please share it with anyone who will find it useful for practice.
+### 7. Interactive Feedback
 
-**Have fun building!** 🚀
+Interactive elements include visual feedback for relevant hover and focus states.
+
+These details help users identify clickable controls, understand available interactions, and navigate the interface more comfortably.
+
+## Application Functionality
+
+| Feature | Description |
+|---|---|
+| Extension listing | Displays extension information in individual cards. |
+| State toggling | Changes an extension's active or inactive state. |
+| Filtering | Displays all, active, or inactive extensions. |
+| Removal | Removes an extension from the current collection. |
+| Theme selection | Switches between available color themes. |
+| Responsive layout | Adapts the interface to different screen sizes. |
+| Dynamic rendering | Uses locally stored JSON data to populate the interface. |
+
+## Technology Stack
+
+### HTML5
+
+HTML provides the semantic structure of the application, including the page layout, extension cards, filter controls, toggle controls, and other interactive elements.
+
+### CSS3
+
+CSS is responsible for the application's visual presentation, including:
+
+- Layout and alignment.
+- Typography and color schemes.
+- Extension card styling.
+- Spacing and visual hierarchy.
+- Responsive behavior.
+- Hover and focus states.
+- Theme-related styling.
+
+### Vanilla JavaScript
+
+JavaScript provides the interactive behavior of the application without requiring a frontend framework.
+
+It handles functionality such as:
+
+- Rendering extension data.
+- Updating active and inactive states.
+- Filtering extensions.
+- Removing entries from the displayed collection.
+- Responding to theme selection.
+- Updating the interface following user interactions.
+
+### JSON
+
+The `data.json` file contains the extension data used by the application.
+
+Keeping the content separate from the presentation makes the project easier to maintain and allows extension information to be updated without manually recreating every card in the HTML.
+
+### Deployment
+
+The application is deployed on Netlify and is accessible through the live demo linked above.
+
+## Project Structure
+
+```text
+Extensions-Manager-UI/
+│
+├── assets/
+│   └── images/
+│       └── Extension icons and other visual assets
+│
+├── design/
+│   └── Desktop and mobile design references
+│
+├── .gitignore
+├── data.json
+├── index.html
+├── preview.jpg
+├── script.js
+├── style.css
+├── style-guide.md
+├── README.md
+└── README-template.md
+```
+
+### Key Files and Directories
+
+| File or directory | Purpose |
+|---|---|
+| `index.html` | Defines the structure of the dashboard. |
+| `style.css` | Contains layout, styling, responsive rules, and visual states. |
+| `script.js` | Implements interactive behavior and DOM updates. |
+| `data.json` | Stores the extension information used to populate the interface. |
+| `assets/images/` | Contains the visual assets supplied with the challenge. |
+| `design/` | Contains the original desktop and mobile design references. |
+| `style-guide.md` | Documents the challenge's color palette and typography guidance. |
+| `preview.jpg` | Provides a visual preview of the project on GitHub. |
+
+## Getting Started
+
+Follow these instructions to download and run the project locally.
+
+### Prerequisites
+
+You will need:
+
+- A modern web browser, such as Chrome, Firefox, or Edge.
+- [Visual Studio Code](https://code.visualstudio.com/) or another code editor.
+- Git, if you want to clone the repository using the command line.
+- A local development server, such as the VS Code Live Server extension, for convenient development.
+
+No Node.js installation or package manager is required for the basic version of this project.
+
+### 1. Clone the Repository
+
+Open a terminal and execute:
+
+```bash
+git clone https://github.com/BharatBhati14/Extensions-Manager-UI.git
+```
+
+### 2. Navigate to the Project Directory
+
+```bash
+cd Extensions-Manager-UI
+```
+
+### 3. Open the Project
+
+If you use Visual Studio Code, run:
+
+```bash
+code .
+```
+
+Alternatively, open the project folder directly in your editor.
+
+### 4. Run the Application
+
+Open `index.html` in your browser.
+
+For development, you can also use the Live Server extension in Visual Studio Code:
+
+1. Install Live Server if it is not already installed.
+2. Open `index.html`.
+3. Select **Go Live** from the editor's status bar.
+4. Open the local URL provided by the development server.
+
+Using a local server is recommended because browsers may restrict certain resource-loading operations when pages are opened directly through the `file://` protocol.
+
+## Usage Guide
+
+### Viewing Extensions
+
+Open the application to view the available extensions in the dashboard. Each card provides the relevant extension details and controls.
+
+### Changing an Extension's State
+
+Use the toggle control on an extension card to change its state.
+
+The interface should update the extension's displayed status to reflect the selected state.
+
+### Filtering the Collection
+
+Use the filter controls to switch between:
+
+- All extensions.
+- Active extensions.
+- Inactive extensions.
+
+The visible collection changes according to the selected filter and the current state of each extension.
+
+### Removing an Extension
+
+Use the removal control associated with an extension to remove it from the displayed collection.
+
+The remaining cards update to reflect the change.
+
+### Switching Themes
+
+Use the theme control provided by the interface to switch between available color schemes.
+
+The interface styling changes to reflect the selected theme.
+
+## Implementation Details
+
+### Data-Driven Rendering
+
+The application uses a separate JSON file to store extension information.
+
+This separates the application's content from its presentation and provides a straightforward way to maintain the collection.
+
+A typical workflow involves loading the extension data, rendering the corresponding interface elements, and connecting each card to the relevant interaction handlers.
+
+### Client-Side State Management
+
+The application manages extension states in the browser using JavaScript.
+
+When a user changes an extension's state, the relevant data and visible interface are updated. The filtering functionality then uses the current state to determine which entries should be displayed.
+
+This approach demonstrates fundamental state-management concepts without introducing the additional complexity of a framework.
+
+### DOM Manipulation
+
+JavaScript interacts with the Document Object Model (DOM) to update the displayed extension collection in response to user actions.
+
+This includes changing the visible list, reflecting state changes, and removing individual entries from the interface.
+
+### Separation of Responsibilities
+
+The project separates its core responsibilities across three primary technologies:
+
+- **HTML:** Structure and content containers.
+- **CSS:** Visual presentation and responsive behavior.
+- **JavaScript:** Interaction and client-side logic.
+
+Extension data is maintained separately in JSON, helping reduce unnecessary duplication between the content and the markup.
+
+## Responsive Design
+
+The interface is designed to work across desktop and mobile viewport sizes using the provided design references.
+
+Responsive styling helps ensure that the extension cards, page controls, spacing, and typography remain usable as the available screen width changes.
+
+The implementation focuses on:
+
+- Appropriate layout changes for different screen widths.
+- Consistent spacing and alignment.
+- Readable extension descriptions.
+- Usable interactive controls on smaller screens.
+- A clear visual hierarchy across devices.
+
+## Accessibility and Usability
+
+The interface incorporates interactive feedback to improve usability.
+
+Important considerations include:
+
+- Providing visible focus states for interactive controls.
+- Maintaining sufficient contrast between text and backgrounds.
+- Using meaningful labels for controls.
+- Ensuring interactive elements are usable with appropriate keyboard interactions.
+- Keeping extension information easy to scan and understand.
+
+These are important considerations for a polished frontend implementation. The extent of keyboard and assistive-technology support depends on the final HTML semantics and interaction handling.
+
+## Learning Outcomes
+
+This project provided an opportunity to practice and reinforce several frontend development concepts.
+
+### Responsive UI Development
+
+Translating desktop and mobile design references into a consistent, responsive interface.
+
+### JavaScript and DOM Manipulation
+
+Building interactive functionality by responding to user input and updating page elements dynamically.
+
+### State Management
+
+Maintaining extension states and using them to determine the content displayed by the selected filter.
+
+### Working with JSON
+
+Separating extension information from the presentation layer and using structured data to populate the interface.
+
+### Event Handling
+
+Connecting user actions, such as toggles, filter selection, removal, and theme switching, to the corresponding application behavior.
+
+### CSS Styling and Interaction States
+
+Implementing visual hierarchy, card layouts, responsive styling, and interactive feedback.
+
+### Project Organization
+
+Structuring a small frontend project so that markup, styles, logic, and data have clearly defined responsibilities.
+
+## Future Improvements
+
+The current project focuses on the frontend challenge. Several improvements could extend its functionality and make it more robust.
+
+- **Persistent Preferences:** Store theme selection and extension changes in `localStorage` so they survive page reloads.
+- **Search Functionality:** Add a search field to find extensions by name or description.
+- **Confirmation Before Removal:** Ask for confirmation before removing an extension.
+- **Empty States:** Display a helpful message when a filter returns no results.
+- **Undo Removal:** Allow users to restore an extension after removing it.
+- **Improved Accessibility:** Add comprehensive keyboard navigation, semantic labels, and screen-reader support.
+- **Automated Testing:** Introduce tests for filtering, toggling, removal, and theme selection.
+- **TypeScript Migration:** Explore stronger type safety by migrating the JavaScript logic to TypeScript.
+- **Framework-Based Version:** Rebuild the application using React to explore component-driven development and more structured state management.
+
+These are potential extensions rather than features claimed to be implemented in the current version.
+
+## Design Challenge
+
+This project was created as a solution to the **Browser Extensions Manager UI** challenge by [Frontend Mentor](https://www.frontendmentor.io/).
+
+The original challenge provides desktop and mobile design references, extension assets, a local JSON data file, and a style guide. The objective is to reproduce the interface and implement its interactive requirements using web technologies.
+
+The project uses the supplied design materials as a foundation while providing a working frontend implementation.
+
+## Author
+
+**Bharat Bhati**
+
+- GitHub: [@BharatBhati14](https://github.com/BharatBhati14)
+- Live Demo: [Extensions Manager UI](https://extensions-manager-ui.netlify.app/)
+- Repository: [Extensions-Manager-UI](https://github.com/BharatBhati14/Extensions-Manager-UI)
+
+## License
+
+This project was created for educational and portfolio purposes as a solution to a Frontend Mentor challenge.
+
+The original challenge assets and design materials remain subject to their respective terms. If you intend to redistribute this project or its assets, review the applicable licensing terms first.
+
+---
+
+**If you found this project useful, consider giving the repository a star!**
